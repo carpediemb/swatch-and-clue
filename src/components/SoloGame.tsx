@@ -228,27 +228,19 @@ export const SoloGame: React.FC<SoloGameProps> = ({ colorAssist, onExitHome }) =
       {/* Right Rail: Precision Picker OR Staged Reveal Card */}
       <aside className="play-side-col">
         {step === 'GUESS_1' || step === 'GUESS_2' ? (
-          <>
-            <div className="phase-instruction-card">
-              <div className="kicker">
-                {step === 'GUESS_1' ? 'Step 1 of 2 · First Instinct' : 'Step 2 of 2 · Refine Your Guess'}
-              </div>
-              <p>
-                {step === 'GUESS_1'
-                  ? `Tap anywhere on the spectrum for “${card.clue1}”, fine-tune in the 3×3 loupe, then lock Pin 1.`
-                  : `With “${card.clue2}” added, place Pin 2 on a different swatch to dial it in!`}
-              </p>
-            </div>
-
-            <PrecisionPicker
-              selectedCoord={selectedCoord}
-              pinNumber={step === 'GUESS_1' ? 1 : 2}
-              forbiddenCoord={step === 'GUESS_2' ? pin1 : null}
-              onSelectCoord={handleSelectCoord}
-              onLockPin={handleLockPin}
-              colorAssist={colorAssist}
-            />
-          </>
+          <PrecisionPicker
+            selectedCoord={selectedCoord}
+            pinNumber={step === 'GUESS_1' ? 1 : 2}
+            instruction={
+              step === 'GUESS_1'
+                ? `Tap a shade for “${card.clue1}”, refine in the 3×3 loupe, then lock Pin 1.`
+                : `With “${card.clue2}” added, choose a different square from Pin 1 (${pin1}) and lock Pin 2.`
+            }
+            forbiddenCoord={step === 'GUESS_2' ? pin1 : null}
+            onSelectCoord={handleSelectCoord}
+            onLockPin={handleLockPin}
+            colorAssist={colorAssist}
+          />
         ) : (
           <div className="reveal-card">
             <div className="kicker">3×3 Scoring Frame Reveal</div>

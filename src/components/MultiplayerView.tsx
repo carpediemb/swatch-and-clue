@@ -213,7 +213,7 @@ export const MultiplayerView: React.FC<MultiplayerViewProps> = ({
         : `${Math.max(4, snapshot.players.length)} rounds`;
 
     return (
-      <div className="lobby-grid">
+      <div className={`lobby-grid ${!isHost ? 'lobby-grid--guest' : ''}`}>
         <div className="lobby-card lobby-card--invite">
           <div className="kicker">Multi-Device Studio Room</div>
           <div className="room-code-row">
@@ -223,21 +223,40 @@ export const MultiplayerView: React.FC<MultiplayerViewProps> = ({
             </span>
           </div>
 
-          <div className="qr-wrap">
-            <QrCode value={inviteUrl} size={184} />
-            <p className="qr-caption">Scan with any phone camera to join instantly — no login needed.</p>
-          </div>
-
-          <div className="invite-actions">
-            <button
-              type="button"
-              data-testid="copy-invite-btn"
-              className="btn btn--secondary btn--full"
-              onClick={copyInvite}
-            >
-              {copied ? '✓ Invite Link Copied!' : 'Copy Invite Link'}
-            </button>
-          </div>
+          {isHost ? (
+            <>
+              <div className="qr-wrap">
+                <QrCode value={inviteUrl} size={184} />
+                <p className="qr-caption">Scan with any phone camera to join instantly — no login needed.</p>
+              </div>
+              <div className="invite-actions">
+                <button
+                  type="button"
+                  data-testid="copy-invite-btn"
+                  className="btn btn--secondary btn--full"
+                  onClick={copyInvite}
+                >
+                  {copied ? '✓ Invite Link Copied!' : 'Copy Invite Link'}
+                </button>
+              </div>
+            </>
+          ) : (
+            <details className="guest-invite-details">
+              <summary className="guest-invite-summary">Invite another friend (QR &amp; Link)</summary>
+              <div className="qr-wrap" style={{ marginTop: 10 }}>
+                <QrCode value={inviteUrl} size={160} />
+              </div>
+              <button
+                type="button"
+                data-testid="copy-invite-btn"
+                className="btn btn--secondary btn--full"
+                style={{ marginTop: 10 }}
+                onClick={copyInvite}
+              >
+                {copied ? '✓ Invite Link Copied!' : 'Copy Invite Link'}
+              </button>
+            </details>
+          )}
         </div>
 
         <div className="lobby-card lobby-card--roster">
@@ -245,6 +264,12 @@ export const MultiplayerView: React.FC<MultiplayerViewProps> = ({
             <h3>Players ({snapshot.players.length} / 12)</h3>
             <span className="conn-pill">{connStatus === 'connected' ? '● Live Sync' : '○ Reconnecting'}</span>
           </div>
+
+          {!isHost ? (
+            <div className="waiting-note waiting-note--top">
+              ✓ You’re in Room <strong>{snapshot.code}</strong>! Waiting for the host to start…
+            </div>
+          ) : null}
 
           <div className="roster-list">
             {snapshot.players.map((p) => (
@@ -339,11 +364,7 @@ export const MultiplayerView: React.FC<MultiplayerViewProps> = ({
                 </button>
               </div>
             </>
-          ) : (
-            <div className="waiting-note">
-              You’re in! Waiting for the host to start the studio match…
-            </div>
-          )}
+          ) : null}
         </div>
       </div>
     );

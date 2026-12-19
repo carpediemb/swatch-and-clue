@@ -4,6 +4,7 @@ import { COLS, ROWS, getSwatch, getSwatchByCoord, isLightHex } from '../shared/p
 interface PrecisionPickerProps {
   selectedCoord: string | null;
   pinNumber: 1 | 2;
+  instruction?: string;
   forbiddenCoord?: string | null;
   onSelectCoord: (coord: string) => void;
   onLockPin: (coord: string) => void;
@@ -15,6 +16,7 @@ interface PrecisionPickerProps {
 export const PrecisionPicker: React.FC<PrecisionPickerProps> = ({
   selectedCoord,
   pinNumber,
+  instruction,
   forbiddenCoord = null,
   onSelectCoord,
   onLockPin,
@@ -33,7 +35,7 @@ export const PrecisionPicker: React.FC<PrecisionPickerProps> = ({
     if (next) onSelectCoord(next.coord);
   };
 
-  // Build 3x3 neighborhood centered on current swatch (clamped inside board edges)
+  // Build 3x3 neighborhood centered on current swatch
   const cells: Array<{ r: number; c: number }> = [];
   for (let dr = -1; dr <= 1; dr++) {
     for (let dc = -1; dc <= 1; dc++) {
@@ -41,18 +43,27 @@ export const PrecisionPicker: React.FC<PrecisionPickerProps> = ({
     }
   }
 
+  const defaultHint =
+    pinNumber === 1
+      ? 'Tap the board or a zoomed swatch below, then lock Pin 1.'
+      : forbiddenCoord
+      ? `Choose a different square from your Pin 1 (${forbiddenCoord}) to lock Pin 2.`
+      : 'Choose a different square from your Pin 1 to lock Pin 2.';
+
   return (
     <div className="precision-card" data-testid="precision-picker">
       <div className="precision-header">
-        <div>
-          <div className="precision-kicker">3×3 Precision Loupe</div>
+        <div className="precision-title-group">
+          <div className="precision-kicker">
+            3×3 Precision Loupe · Pin {pinNumber} of 2
+          </div>
           <div className="precision-selected-meta">
             <span
               className="swatch-dot-chip"
               style={{ backgroundColor: center.hex }}
               aria-hidden="true"
             />
-            <strong>{selectedCoord || 'Tap any swatch'}</strong>
+            <strong>{selectedCoord || 'Tap board'}</strong>
             {colorAssist && selectedCoord ? (
               <span className="assist-pill">
                 {center.hueFamily} · {center.toneLabel}
@@ -102,6 +113,8 @@ export const PrecisionPicker: React.FC<PrecisionPickerProps> = ({
         </div>
       </div>
 
+      <p className="precision-hint">{instruction || defaultHint}</p>
+
       {/* 3x3 Large >=46px Tappable Swatch Grid */}
       <div className="precision-grid" role="group" aria-label="Zoomed 3 by 3 swatch picker">
         {cells.map(({ r, c }, idx) => {
@@ -127,10 +140,14 @@ export const PrecisionPicker: React.FC<PrecisionPickerProps> = ({
                 .filter(Boolean)
                 .join(' ')}
               style={{ backgroundColor: sw.hex }}
-              aria-label={`Select swatch ${sw.coord}`}
+              aria-label={
+                isPin1Here
+                  ? `Swatch ${sw.coord} (your Pin 1 — pick a different square for Pin 2)`
+                  : `Select swatch ${sw.coord}`
+              }
             >
               <span className="precision-coord">{sw.coord}</span>
-              {isPin1Here ? <span className="precision-pin1-tag">Pin 1</span> : null}
+              {isPin1Here ? <span className="precision-pin1-tag">Your Pin 1</span> : null}
             </button>
           );
         })}
@@ -145,7 +162,7 @@ export const PrecisionPicker: React.FC<PrecisionPickerProps> = ({
         <>
           {isForbidden ? (
             <div className="picker-warning" role="alert">
-              Pin 2 must be on a different swatch from your Pin 1 ({forbiddenCoord}). Tap a neighbor above!
+              Your Pin 2 must be on a different square from your Pin 1 ({forbiddenCoord}). Tap any neighbor above!
             </div>
           ) : null}
           <button
@@ -155,7 +172,9 @@ export const PrecisionPicker: React.FC<PrecisionPickerProps> = ({
             disabled={!canLock}
             onClick={() => selectedCoord && onLockPin(selectedCoord)}
           >
-            {selectedCoord
+            {isForbidden
+              ? `Pick a different tile from ${forbiddenCoord}`
+              : selectedCoord
               ? `Lock Pin ${pinNumber} · ${selectedCoord}`
               : `Tap board to place Pin ${pinNumber}`}
           </button>

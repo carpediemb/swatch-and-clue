@@ -600,29 +600,22 @@ export const PassAndPlayGame: React.FC<PassAndPlayGameProps> = ({ colorAssist, o
         ) : null}
 
         {step === 'GUESS_1' || step === 'GUESS_2' ? (
-          <>
-            <div className="phase-instruction-card">
-              <div className="kicker">
-                {activeGuesser?.name} · {step === 'GUESS_1' ? 'Pin 1' : 'Pin 2'}
-              </div>
-              <p>
-                {step === 'GUESS_1'
-                  ? `Tap the board and refine in the 3×3 loupe for “${clue1}”.`
-                  : 'Place Pin 2 on a different swatch from your Pin 1.'}
-              </p>
-            </div>
-            <PrecisionPicker
-              selectedCoord={selectedCoord}
-              pinNumber={step === 'GUESS_1' ? 1 : 2}
-              forbiddenCoord={step === 'GUESS_2' && activeGuesser ? pin1Map[activeGuesser.id] : null}
-              onSelectCoord={(c) => {
-                studioAudio.playTap();
-                setSelectedCoord(c);
-              }}
-              onLockPin={lockLocalPin}
-              colorAssist={colorAssist}
-            />
-          </>
+          <PrecisionPicker
+            selectedCoord={selectedCoord}
+            pinNumber={step === 'GUESS_1' ? 1 : 2}
+            instruction={
+              step === 'GUESS_1'
+                ? `${activeGuesser?.name}: tap a shade for “${clue1}” and lock Pin 1.`
+                : `${activeGuesser?.name}: choose a different square from Pin 1 (${activeGuesser ? pin1Map[activeGuesser.id] : ''}) and lock Pin 2.`
+            }
+            forbiddenCoord={step === 'GUESS_2' && activeGuesser ? pin1Map[activeGuesser.id] : null}
+            onSelectCoord={(c) => {
+              studioAudio.playTap();
+              setSelectedCoord(c);
+            }}
+            onLockPin={lockLocalPin}
+            colorAssist={colorAssist}
+          />
         ) : null}
 
         {step === 'CLUE_2' ? (

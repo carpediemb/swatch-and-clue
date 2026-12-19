@@ -1623,15 +1623,62 @@ input {
   background: #fef8e7;
 }
 
-/* Mobile Responsive (390x844 zero horizontal overflow) */
+.precision-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--ink-muted);
+}
+
+.waiting-note--top {
+  background: #e7f4f1;
+  border: 1px solid #a8d4cb;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.guest-invite-details {
+  border-top: 1px solid var(--border-soft);
+  padding-top: 10px;
+}
+
+.guest-invite-summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--teal);
+  list-style: none;
+}
+
+.guest-invite-summary::-webkit-details-marker {
+  display: none;
+}
+
+.swatch-cell:focus-visible,
+.precision-cell:focus-visible,
+.btn:focus-visible,
+.nudge-btn:focus-visible,
+.header-pill:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+  z-index: 15;
+}
+
+/* Mobile Responsive (390x844 zero horizontal overflow & above-the-fold lock CTA) */
 @media (max-width: 960px) {
   .studio-main {
-    padding: 12px 12px 24px;
+    padding: 10px 10px 20px;
   }
 
   .play-layout,
   .lobby-grid {
     grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* For non-host guests, put Roster & Waiting status FIRST on phone */
+  .lobby-grid--guest .lobby-card--roster {
+    order: -1;
   }
 
   .mode-grid,
@@ -1642,16 +1689,57 @@ input {
 
 @media (max-width: 520px) {
   .studio-header {
-    padding: 8px 12px;
+    padding: 7px 10px;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  .brand-btn {
+    gap: 7px;
+    padding: 2px 4px;
+    flex-shrink: 0;
   }
 
   .brand-title {
-    font-size: 1.08rem;
+    font-size: 0.98rem;
+    white-space: nowrap;
+  }
+
+  .header-controls {
+    gap: 4px;
+    flex-wrap: nowrap;
   }
 
   .header-pill {
-    padding: 5px 8px;
-    font-size: 0.76rem;
+    padding: 4px 7px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .studio-main {
+    padding: 8px 10px 16px;
+  }
+
+  .play-layout {
+    gap: 8px;
+  }
+
+  .play-board-col,
+  .play-side-col {
+    gap: 8px;
+  }
+
+  .clue-strip {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .clue-box {
+    padding: 5px 9px;
+  }
+
+  .clue-word {
+    font-size: 0.98rem;
   }
 
   .hero-panel {
@@ -1659,16 +1747,17 @@ input {
   }
 
   .board-shell {
-    padding: 6px 6px 8px 4px;
+    padding: 5px 5px 6px 3px;
   }
 
   .board-col-headers {
-    grid-template-columns: 14px repeat(20, minmax(0, 1fr));
+    grid-template-columns: 13px repeat(20, minmax(0, 1fr));
     gap: 1px;
+    margin-bottom: 2px;
   }
 
   .board-body {
-    grid-template-columns: 14px minmax(0, 1fr);
+    grid-template-columns: 13px minmax(0, 1fr);
     gap: 2px;
   }
 
@@ -1677,11 +1766,25 @@ input {
   }
 
   .board-axis-label {
-    font-size: 0.52rem;
+    font-size: 0.5rem;
   }
 
-  .clue-word {
-    font-size: 1.05rem;
+  .precision-card {
+    padding: 10px 11px;
+    gap: 7px;
+  }
+
+  .precision-grid {
+    gap: 5px;
+  }
+
+  .precision-cell {
+    min-height: 46px;
+  }
+
+  .nudge-btn {
+    width: 32px;
+    height: 32px;
   }
 
   .lobby-host-actions {
@@ -1700,3 +1803,4 @@ input {
     transition: none;
   }
 }
+
