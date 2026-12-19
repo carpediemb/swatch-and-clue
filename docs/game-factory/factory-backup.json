@@ -1,0 +1,48 @@
+[
+  {
+    "id": "for-sale",
+    "title": "For Sale",
+    "url": "https://for-sale.carpediem007.workers.dev",
+    "description": "Outbid rivals (or pass for half your bid back) to collect quirky mid-century properties from cardboard boxes to space penthouses, then secretly sell them off for top-dollar checks.",
+    "category": "Party",
+    "players": "1\u20136 Players",
+    "playerCounts": [
+      "1",
+      "2",
+      "3+"
+    ],
+    "tags": [
+      "Host + QR Join",
+      "5\u201315 min",
+      "Solo AI",
+      "Quick Blitz"
+    ],
+    "addedDate": "2026-12-18",
+    "coverImage": "/assets/cover-for-sale.webp",
+    "accent": "#1E4D3B",
+    "repoUrl": "https://github.com/carpediemb/for-sale"
+  },
+  {
+    "id": "just-one",
+    "title": "Just One",
+    "url": "https://just-one.carpediem007.workers.dev",
+    "description": "Cozy tabletop co-op word-clue party game: everyone secretly writes one word to help the Guesser, except matching clues collide and vanish! Play on phones via QR code or solo with AI teammates.",
+    "category": "Party",
+    "players": "2\u201310 Players",
+    "playerCounts": [
+      "1",
+      "2",
+      "3+"
+    ],
+    "tags": [
+      "Host + QR Join",
+      "Co-op Word",
+      "5\u201315 min",
+      "Solo AI"
+    ],
+    "addedDate": "2026-12-17",
+    "coverImage": "/assets/cover-just-one.webp",
+    "accent": "#1F6E52",
+    "repoUrl": "https://github.com/carpediemb/just-one"
+  }
+]
